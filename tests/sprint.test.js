@@ -29,21 +29,49 @@ const test = function (desc, input, expected) {
     console.log(message);
 };
 
-const testHalt = function () {
+const testEmptyString = function () {
     test("Empty string with spaces", "   ", []);
-    test("Only halt instruction with spaces", "  9  ", [9]);
-    test("Halt at starting with spaces", "   9 1 2     3 777 4  ", [9, 1, 2, 3, 777, 4]);
-    test("Halt in middle with spaces", " 1 2 3 4   9  1 2 3 4 ", [1, 2, 3, 4, 9, 1, 2, 3, 4]);
-    test("Halt in ending with spaces", "1 2 3 4 9", [1, 2, 3, 4, 9]);
-};
-
-const testHaltWithSpaces = function () {
     test("Empty string", "", []);
-    test("Only halt instruction", "9", [9]);
-    test("Halt instruction at starting", "9 1 2 3 4", [9, 1, 2, 3, 4]);
-    test("Halt instruction at middle", " 1 2 3 4 9 1 2 3 4 ", [1, 2, 3, 4, 9, 1, 2, 3, 4]);
-    test("Halt instruction at ending", "1 2 3 4 9", [1, 2, 3, 4, 9]);
 };
 
-testHalt();
-testHaltWithSpaces();
+const HaltWithSpaces = function () {
+    test("Halt instruction with spaces", "  9  ", [9]);
+    test("Halt in starting with spaces", "   9 1 2 3 777 4", [9, 1, 2, 3, 777, 4]);
+    test("Halt in middle with spaces", " 1 2 3 4   9  1 2 3 4", [1, 2, 3, 5, 9, 1, 2, 3, 4]);
+    test("Halt in ending with spaces", "1 2 3 4    9   ", [1, 2, 3, 5, 9]);
+};
+
+const HaltWithoutSpaces = function () {
+    test("Halt instruction without space", "9", [9]);
+    test("Halt instruction at starting", "9 1 2 3 4", [9, 1, 2, 3, 4]);
+    test("Halt instruction at middle", "1 2 3 4 9 1 2 3 4", [1, 2, 3, 5, 9, 1, 2, 3, 4]);
+    test("Halt instruction at ending", "1 2 3 5 9", [1, 2, 3, 5, 9]);
+};
+
+const AddWithSpaces = function () {
+    test("Add instruction with spaces", "   1 2 3 4  ", [1, 2, 3, 5]);
+    test("Add in starting with spaces", "   1    22 333 4", [1, 22, 333, 355]);
+    test("Add in middle with spaces", " 1 2 3 4     1      2 3 4", [1, 2, 3, 5, 1, 2, 3, 5]);
+    test("Add in ending with spaces", "1 2 3 4        1 2 3 4  ", [1, 2, 3, 5, 1, 2, 3, 5]);
+};
+
+const AddWithoutSpaces = function () {
+    test("Add instruction without spaces", "1 1 1 1 1 1 1 1 1", [1, 1, 1, 2, 1, 1, 1, 2, 1]);
+    test("Add at starting", "1 22 333 4", [1, 22, 333, 355]);
+    test("Add in middle", " 1 2 3 4 1 2 3 4 1 2 3 4", [1, 2, 3, 5, 1, 2, 3, 5, 1, 2, 3, 5]);
+    test("Add in ending", "1 2 3 4 1 2 3 4", [1, 2, 3, 5, 1, 2, 3, 5]);
+};
+
+const testWithSpaces = function () {
+    HaltWithSpaces();
+    AddWithSpaces();
+};
+
+const testWithoutSpaces = function () {
+    HaltWithoutSpaces();
+    AddWithoutSpaces();
+};
+
+testEmptyString();
+testWithSpaces();
+testWithoutSpaces();
