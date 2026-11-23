@@ -32,7 +32,7 @@ const test = function (desc, input, expected) {
 const testHalt = function () {
     test("Empty string with spaces", "   ", []);
     test("Only halt instruction with spaces", "  9  ", [9]);
-    test("Halt at starting with spaces", "   9 1 2     3 4  ", [9, 1, 2, 3, 4]);
+    test("Halt at starting with spaces", "   9 1 2     3 777 4  ", [9, 1, 2, 3, 777, 4]);
     test("Halt in middle with spaces", " 1 2 3 4   9  1 2 3 4 ", [1, 2, 3, 4, 9, 1, 2, 3, 4]);
     test("Halt in ending with spaces", "1 2 3 4 9", [1, 2, 3, 4, 9]);
 };
