@@ -29,7 +29,8 @@ const test = function (input, expected) {
     console.log(message);
 };
 
+test("", []);
 test("9", [9]);
 test("9 1 2 3 4", [9, 1, 2, 3, 4]);
-test("1 2 9 3 4", [1, 2, 9, 3, 4]);
+test("1 2 3 4 9 1 2 3 4", [1, 2, 3, 4, 9, 1, 2, 3, 4]);
 test("1 2 3 4 9", [1, 2, 3, 4, 9]);
