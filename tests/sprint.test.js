@@ -16,7 +16,7 @@ const getSymbol = function (isPassed) {
 
 const getMessage = function (desc, isPassed, interpreted, expected) {
     const failureMsg = `\nActual: [${interpreted}]\nExpected: [${expected}]`;
-    const message = isPassed ? `${desc}` : `${desc}${failureMsg}`;
+    const message = isPassed ? desc : `${desc}${failureMsg}`;
 
     return `${getSymbol(isPassed)} | ${message}`;
 };
@@ -30,46 +30,56 @@ const test = function (desc, input, expected) {
 };
 
 const testEmptyString = function () {
-    test("Empty string with spaces", "   ", []);
     test("Empty string", "", []);
+    test("Empty string with spaces", "   ", []);
 };
 
-const HaltWithSpaces = function () {
+const haltWithSpaces = function () {
     test("Halt instruction with spaces", "  9  ", [9]);
-    test("Halt in starting with spaces", "   9 1 2 3 777 4", [9, 1, 2, 3, 777, 4]);
-    test("Halt in middle with spaces", " 1 2 3 4   9  1 2 3 4", [1, 2, 3, 5, 9, 1, 2, 3, 4]);
-    test("Halt in ending with spaces", "1 2 3 4    9   ", [1, 2, 3, 5, 9]);
+    test("Halt instruction at starting", "   9 1 2 3 777 4", [9, 1, 2, 3, 777, 4]);
+    test("Halt instruction in middle", " 1 2 3 4   9  1 2 3 4", [1, 2, 3, 5, 9, 1, 2, 3, 4]);
+    test("Halt instruction at ending", "1 2 3 4    9   ", [1, 2, 3, 5, 9]);
 };
 
-const HaltWithoutSpaces = function () {
-    test("Halt instruction without space", "9", [9]);
-    test("Halt instruction at starting", "9 1 2 3 4", [9, 1, 2, 3, 4]);
-    test("Halt instruction at middle", "1 2 3 4 9 1 2 3 4", [1, 2, 3, 5, 9, 1, 2, 3, 4]);
-    test("Halt instruction at ending", "1 2 3 5 9", [1, 2, 3, 5, 9]);
+const haltWithoutSpaces = function () {
+    test("Halt instruction", "9", [9]);
+    test("Halt instruction at starting", "9 1 2 3 777 4", [9, 1, 2, 3, 777, 4]);
+    test("Halt instruction in middle", "1 2 3 4 9 1 2 3 4", [1, 2, 3, 5, 9, 1, 2, 3, 4]);
+    test("Halt instruction at ending", "1 2 3 4 9", [1, 2, 3, 5, 9]);
 };
 
-const AddWithSpaces = function () {
+const addWithSpaces = function () {
+    test("Incomplete add instruction", "  1  ", [1]);
+    test("Incomplete add instruction with two parameters", "  1   2   3  ", [1, 2, 3]);
     test("Add instruction with spaces", "   1 2 3 4  ", [1, 2, 3, 5]);
-    test("Add in starting with spaces", "   1    22 333 4", [1, 22, 333, 355]);
-    test("Add in middle with spaces", " 1 2 3 4     1      2 3 4", [1, 2, 3, 5, 1, 2, 3, 5]);
-    test("Add in ending with spaces", "1 2 3 4        1 2 3 4  ", [1, 2, 3, 5, 1, 2, 3, 5]);
+    test("Add instruction with multiple spaces", "   1    2 3 4 9", [1, 2, 3, 5, 9]);
+    test("Add multiple instructions", "1 2  3 4    1     4 4 8  9", [1, 2, 3, 5, 1, 4, 4, 10, 9]);
+    test("Add instruction at ending", "1 2 3 4    1  4  4    2   ", [1, 10, 3, 5, 1, 4, 4, 2]);
+    test("Incomplete add instruction after valid add", "1   2 3   4 1  ", [1, 2, 3, 5, 1]);
 };
 
-const AddWithoutSpaces = function () {
-    test("Add instruction without spaces", "1 1 1 1 1 1 1 1 1", [1, 1, 1, 2, 1, 1, 1, 2, 1]);
-    test("Add at starting", "1 22 333 4", [1, 22, 333, 355]);
-    test("Add in middle", " 1 2 3 4 1 2 3 4 1 2 3 4", [1, 2, 3, 5, 1, 2, 3, 5, 1, 2, 3, 5]);
-    test("Add in ending", "1 2 3 4 1 2 3 4", [1, 2, 3, 5, 1, 2, 3, 5]);
+const addWithoutSpaces = function () {
+    test("Incomplete add instruction", "1", [1]);
+    test("Incomplete add instruction with two parameters", "1 2 3", [1, 2, 3]);
+    test("Add instruction", "1 2 3 4", [1, 2, 3, 5]);
+    test("Add instruction at starting", "1 2 3 4 9", [1, 2, 3, 5, 9]);
+    test("Add multiple instructions", "1 2 3 4 1 4 4 8 9", [1, 2, 3, 5, 1, 4, 4, 10, 9]);
+    test("Add instruction at ending", "1 2 3 4 1 4 4 2", [1, 10, 3, 5, 1, 4, 4, 2]);
+    test("Incomplete add instruction after valid add", "1 2 3 4 1", [1, 2, 3, 5, 1]);
 };
 
 const testWithSpaces = function () {
-    HaltWithSpaces();
-    AddWithSpaces();
+    console.log("\n--------Halt with spaces--------\n");
+    haltWithSpaces();
+    console.log("\n--------Add with spaces--------\n");
+    addWithSpaces();
 };
 
 const testWithoutSpaces = function () {
-    HaltWithoutSpaces();
-    AddWithoutSpaces();
+    console.log("\n--------Halt without spaces--------\n");
+    haltWithoutSpaces();
+    console.log("\n--------Add without spaces--------\n");
+    addWithoutSpaces();
 };
 
 testEmptyString();
