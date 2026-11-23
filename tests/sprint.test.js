@@ -14,23 +14,36 @@ const getSymbol = function (isPassed) {
     return isPassed ? "✅" : "❌";
 };
 
-const getMessage = function (isPassed, input, interpreted, expected) {
+const getMessage = function (desc, isPassed, interpreted, expected) {
     const failureMsg = `\nActual: [${interpreted}]\nExpected: [${expected}]`;
-    const message = isPassed ? `${input}` : `${input}${failureMsg}`;
+    const message = isPassed ? `${desc}` : `${desc}${failureMsg}`;
 
     return `${getSymbol(isPassed)} | ${message}`;
 };
 
-const test = function (input, expected) {
+const test = function (desc, input, expected) {
     const interpreted = interpret(input);
     const isPassed = isEqual(interpreted, expected);
-    const message = getMessage(isPassed, input, interpreted, expected);
+    const message = getMessage(desc, isPassed, interpreted, expected);
 
     console.log(message);
 };
 
-test("", []);
-test("9", [9]);
-test("9 1 2     3 4", [9, 1, 2, 3, 4]);
-test(" 1 2 3 4   9  1 2 3 4 ", [1, 2, 3, 4, 9, 1, 2, 3, 4]);
-test("1 2 3 4 9", [1, 2, 3, 4, 9]);
+const testHalt = function () {
+    test("Empty string with spaces", "   ", []);
+    test("Only halt instruction with spaces", "  9  ", [9]);
+    test("Halt at starting with spaces", "   9 1 2     3 4  ", [9, 1, 2, 3, 4]);
+    test("Halt in middle with spaces", " 1 2 3 4   9  1 2 3 4 ", [1, 2, 3, 4, 9, 1, 2, 3, 4]);
+    test("Halt in ending with spaces", "1 2 3 4 9", [1, 2, 3, 4, 9]);
+};
+
+const testHaltWithSpaces = function () {
+    test("Empty string", "", []);
+    test("Only halt instruction", "9", [9]);
+    test("Halt instruction at starting", "9 1 2 3 4", [9, 1, 2, 3, 4]);
+    test("Halt instruction at middle", " 1 2 3 4 9 1 2 3 4 ", [1, 2, 3, 4, 9, 1, 2, 3, 4]);
+    test("Halt instruction at ending", "1 2 3 4 9", [1, 2, 3, 4, 9]);
+};
+
+testHalt();
+testHaltWithSpaces();
