@@ -1,10 +1,14 @@
 const { interpret } = require('../lib/sprint');
 
 const isEqual = function (input, expected) {
-    if (input.length !== expected.length) return false;
+    if (input.length !== expected.length) {
+        return false;
+    };
 
     for (let i = 0; i < input.length; i++) {
-        if (input[i] !== expected[i]) return false;
+        if (input[i] !== expected[i]) {
+            return false;
+        };
     }
 
     return true;
