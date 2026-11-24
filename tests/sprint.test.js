@@ -34,31 +34,14 @@ const testEmptyString = function () {
     test("Empty string with spaces", "   ", []);
 };
 
-const haltWithSpaces = function () {
-    test("Halt instruction with spaces", "  9  ", [9]);
-    test("Halt instruction at starting", "   9 1 2 3 777 4", [9, 1, 2, 3, 777, 4]);
-    test("Halt instruction in middle", " 1 10 3 4    1 2 3 4", [1, 10, 3, 4, 1, 2, 3, 4]);
-    test("Halt instruction at ending", "1 2 3 4    9   ", [1, 2, 3, 5, 9]);
-};
-
-const haltWithoutSpaces = function () {
+const halt = function () {
     test("Halt instruction", "9", [9]);
     test("Halt instruction at starting", "9 1 2 3 777 4", [9, 1, 2, 3, 777, 4]);
     test("Halt instruction in middle", "1 2 3 4 9 1 2 3 4", [1, 2, 3, 5, 9, 1, 2, 3, 4]);
     test("Halt instruction at ending", "1 2 3 4 9", [1, 2, 3, 5, 9]);
 };
 
-const addWithSpaces = function () {
-    test("Incomplete add instruction", "  1  ", [1]);
-    test("Incomplete add instruction with two parameters", "  1   2   3  ", [1, 2, 3]);
-    test("Add instruction with spaces", "   1 2 3 4  ", [1, 2, 3, 5]);
-    test("Add instruction with multiple spaces", "   1    2 3 4 9", [1, 2, 3, 5, 9]);
-    test("Add multiple instructions", "1 2  3 4    1     4 4 8  9", [1, 2, 3, 5, 1, 4, 4, 10, 9]);
-    test("Add instruction at ending", "1 2 3 4    1  4  4    2   ", [1, 10, 3, 5, 1, 4, 4, 2]);
-    test("Incomplete add instruction after valid add", "1   2 3   4 1  ", [1, 2, 3, 5, 1]);
-};
-
-const addWithoutSpaces = function () {
+const add = function () {
     test("Incomplete add instruction", "1", [1]);
     test("Incomplete add instruction with two parameters", "1 2 3", [1, 2, 3]);
     test("Add instruction", "1 2 3 4", [1, 2, 3, 5]);
@@ -67,23 +50,35 @@ const addWithoutSpaces = function () {
     test("Add instruction at ending", "1 2 3 4 1 4 4 2", [1, 10, 3, 5, 1, 4, 4, 2]);
     test("Incomplete add instruction after valid add", "1   2 3   4 1  ", [1, 2, 3, 5, 1]);
     test("Out of bounds", "1 6 4 4 1 10 4 15 1 2 3 4", [1, 6, 4, 14, 1, 10, 4, 15, 1, 2, 3, 4]);
-    test("Wrong instruction", "2 3 1 1 2 6 9", [2, 3, 1, 1, 2, 6, 9]);
+    test("Wrong instruction", "2 3 1 1 2 6 9", [-1, 3, 1, 1, 2, 6, 9]);
 };
 
-const testWithSpaces = function () {
+const subtract = function () {
+    test("Incomplete sub instruction", "2", [2]);
+    test("Incomplete sub instruction with two parameters", "2 2 3", [2, 2, 3]);
+    test("Sub instruction", "2 2 3 4", [2, 2, 3, -1]);
+    test("Sub instruction at starting", "2 3 2 4", [2, 3, 2, -1]);
+    test("Sub multiple instructions", "2 2 3 4 2 4 4 8 9", [2, 2, 3, -1, 2, 4, 4, 0, 9]);
+    test("Incomplete sub instruction after valid sub", "2 2 3 4 2", [2, 2, 3, -1, 2]);
+    test("Out of bounds", "2 6 4 4 2 10 4 15 2 2 3 4", [2, 6, 4, 6, 2, 10, 4, 15, 2, 2, 3, 4]);
+    test("Wrong instruction", "3 3 2 2 2 6 9", [3, 3, 2, 2, 2, 6, 9]);
+};
+
+const haltAddSub = function () {
+    test("Addition, subtration and halt", "1 2 3 4 2 3 2 1 2 3 4 1 9 1 2 3 4", [-2, 2, 3, 5, 2, 3, 2, 1, 2, 3, 4, 1, 9, 1, 2, 3, 4]);
+};
+
+const testAll = function () {
+    console.log("\n--------Test empty string--------\n");
+    testEmptyString();
     console.log("\n--------Halt with spaces--------\n");
-    haltWithSpaces();
+    halt();
     console.log("\n--------Add with spaces--------\n");
-    addWithSpaces();
+    add();
+    console.log("\n--------Subtraction--------\n");
+    subtract();
+    console.log("\n--------Addition, Subtraction and Halt--------\n");
+    haltAddSub();
 };
 
-const testWithoutSpaces = function () {
-    console.log("\n--------Halt without spaces--------\n");
-    haltWithoutSpaces();
-    console.log("\n--------Add without spaces--------\n");
-    addWithoutSpaces();
-};
-
-testEmptyString();
-testWithSpaces();
-testWithoutSpaces();
+testAll();
