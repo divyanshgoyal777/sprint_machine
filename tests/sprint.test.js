@@ -65,11 +65,25 @@ const subtract = function () {
     test("Sub multiple instructions", "2 2 3 4 2 4 4 8 9", [2, 2, 3, -1, 2, 4, 4, 0, 9]);
     test("Incomplete sub instruction after valid sub", "2 2 3 4 2", [2, 2, 3, -1, 2]);
     test("Out of bounds", "2 6 4 4 2 10 4 15 2 2 3 4", [2, 6, 4, 6, 2, 10, 4, 15, 2, 2, 3, 4]);
-    test("Wrong instruction", "3 3 2 2 2 6 9", [3, 3, 2, 2, 2, 6, 9]);
+    test("Wrong instruction", "8 3 2 2 2 6 9", [8, 3, 2, 2, 2, 6, 9]);
+};
+
+const jump = function () {
+    test("Incomplete jump instruction", "3", [3]);
+    test("Jump instruction", "3 2 3 6", [3, 2, 3, 6]);
+    test("Jump instruction at starting", "3 7 1 2 2 2 9", [3, 7, 1, 2, 2, 2, 9]);;
+    test("Jump multiple instructions", "3 3 3 5 2 4 3 8 9", [3, 3, 3, 5, 2, 4, 3, 2, 9]);
+    test("Incomplete jump instruction after valid jump", "3 3 3", [3, 3, 3]);
+    test("Out of bounds", "3 10", [3, 10]);
+    test("Wrong instruction", "10 3 2 2 2 6 9", [10, 3, 2, 2, 2, 6, 9]);
+    test("Infinity jump", "3 1", [3, 1]);
+    test("Infinity jump with other instruction", "3 3 1 2 3 6 3 1", [3, 3, 1, 4, 3, 4, 3, 1]);
+    test("Max addition using jump", "1 7 6 7 3 1 0", [1, 7, 6, 7, 3, 1, 1001]);
 };
 
 const haltAddSub = function () {
     test("Addition, subtration and halt", "1 2 3 4 2 3 2 1 2 3 4 1 9 1 2 3 4", [-2, 2, 3, 5, 2, 3, 2, 1, 2, 3, 4, 1, 9, 1, 2, 3, 4]);
+    test("Addition, subtration and jump", "2 1 3 4 1 2 3 8 3 11 9", [2, 1, 3, -1, 1, 2, 3, 4, 3, 11, 9]);
 };
 
 const testAll = function () {
@@ -85,4 +99,5 @@ const testAll = function () {
     haltAddSub();
 };
 
+jump();
 testAll();
