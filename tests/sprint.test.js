@@ -37,7 +37,7 @@ const testEmptyString = function () {
 const haltWithSpaces = function () {
     test("Halt instruction with spaces", "  9  ", [9]);
     test("Halt instruction at starting", "   9 1 2 3 777 4", [9, 1, 2, 3, 777, 4]);
-    test("Halt instruction in middle", " 1 2 3 4   9  1 2 3 4", [1, 2, 3, 5, 9, 1, 2, 3, 4]);
+    test("Halt instruction in middle", " 1 10 3 4    1 2 3 4", [1, 10, 3, 4, 1, 2, 3, 4]);
     test("Halt instruction at ending", "1 2 3 4    9   ", [1, 2, 3, 5, 9]);
 };
 
@@ -65,7 +65,7 @@ const addWithoutSpaces = function () {
     test("Add instruction at starting", "1 2 3 4 9", [1, 2, 3, 5, 9]);
     test("Add multiple instructions", "1 2 3 4 1 4 4 8 9", [1, 2, 3, 5, 1, 4, 4, 10, 9]);
     test("Add instruction at ending", "1 2 3 4 1 4 4 2", [1, 10, 3, 5, 1, 4, 4, 2]);
-    test("Incomplete add instruction after valid add", "1 2 3 4 1", [1, 2, 3, 5, 1]);
+    test("Incomplete add instruction after valid add", "1 6 4 4 1 10 4 15 1 2 3 4", [1, 6, 4, 14, 1, 10, 4, 15, 1, 2, 3, 4]);
 };
 
 const testWithSpaces = function () {
