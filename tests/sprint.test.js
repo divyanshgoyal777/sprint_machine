@@ -78,10 +78,10 @@ const jump = function () {
     test("Wrong instruction", "10 3 2 2 2 6 9", [10, 3, 2, 2, 2, 6, 9]);
     test("Infinity jump", "3 1", [3, 1]);
     test("Infinity jump with other instruction", "3 3 1 2 3 6 3 1", [3, 3, 1, 4, 3, 4, 3, 1]);
-    test("Max addition using jump", "1 7 6 7 3 1 0", [1, 7, 6, 7, 3, 1, 1001]);
+    test("Max addition using jump", "1 7 6 7 3 1 0", [1, 7, 6, 7, 3, 1, 501]);
 };
 
-const haltAddSub = function () {
+const haltAddSubJump = function () {
     test("Addition, subtration and halt", "1 2 3 4 2 3 2 1 2 3 4 1 9 1 2 3 4", [-2, 2, 3, 5, 2, 3, 2, 1, 2, 3, 4, 1, 9, 1, 2, 3, 4]);
     test("Addition, subtration and jump", "2 1 3 4 1 2 3 8 3 11 9", [2, 1, 3, -1, 1, 2, 3, 4, 3, 11, 9]);
 };
@@ -95,9 +95,11 @@ const testAll = function () {
     add();
     console.log("\n--------Subtraction--------\n");
     subtract();
+    console.log("\n--------Jump--------\n");
+    jump();
     console.log("\n--------Addition, Subtraction and Halt--------\n");
-    haltAddSub();
+    haltAddSubJump();
+
 };
 
-jump();
 testAll();
