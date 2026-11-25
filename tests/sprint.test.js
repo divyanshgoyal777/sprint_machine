@@ -103,10 +103,16 @@ const jumpIfLessThan = function () {
     test("Infinity jump", "5 2 1 1", [5, 2, 1, 1]);
 };
 
+const labels = function () {
+    test("Label", "1 3 n1:2 6 1 0 n1 1 n2:1 2 n2 9 9", [3, 3, 2, 6, 1, 5, 3, 1, 4, 2, 9, 9, 9]);
+    test("Label calling before initialization", "1 3 n1 n1:2 9", [1, 6, 4, 2, 9]);
+};
+
 const mixAll = function () {
     test("Addition, subtration and halt", "1 2 3 4 2 3 2 1 2 3 4 1 9 1 2 3 4", [-2, 2, 3, 5, 2, 3, 2, 1, 2, 3, 4, 1, 9, 1, 2, 3, 4]);
     test("Addition, subtration and jump", "2 1 3 4 1 2 3 8 3 11 9", [2, 1, 3, -1, 1, 2, 3, 4, 3, 11, 9]);
     test("Addition and jump and jump if equal", "3 3 4 1 1 7 4 1 3 100 1 1 1 14 9", [3, 3, 4, 1, 1, 7, 4, 1, 3, 100, 1, 1, 1, 6, 9]);
+    test("Addition and jump and jump if equal", "3 3 5 1 1 100", [3, 3, 5, 1, 1, 100]);
 };
 
 const testAll = function () {
@@ -124,9 +130,10 @@ const testAll = function () {
     jumpIfEqual();
     console.log("\n--------Jump If Less Than--------\n");
     jumpIfLessThan();
+    console.log("\n--------Labels--------\n");
+    labels();
     console.log("\n--------Mixed--------\n");
     mixAll();
-
 };
 
 testAll();
