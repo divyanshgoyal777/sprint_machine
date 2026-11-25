@@ -92,6 +92,17 @@ const jumpIfEqual = function () {
     test("Infinity jump", "4 1 1 1", [4, 1, 1, 1]);
 };
 
+const jumpIfLessThan = function () {
+    test("Incomplete jump instruction", "5", [5]);
+    test("Jump if less than instruction if first value is smaller", "5 5 6 9 1 2 1 1 9", [5, 5, 6, 9, 1, 2, 1, 1, 9]);
+    test("Jump if less than instruction if first value is not smaller", "5 5 6 9 2 1 1 1 9", [0, 5, 6, 9, 2, 1, 1, 1, 9]);
+    test("Jump if less than multiple instructions", "5 2 1 5 2 4 3 9", [5, 2, 1, 5, 2, 4, 3, 9, 4]);
+    test("Jump if less than multiple instructions", "5 2 1 5 2 4 3 8 9", [5, 2, 1, 5, 2, 4, 3, 4, 9]);
+    test("Incomplete jump if less than instruction after valid jump if less than", "5 2 1 5 5 1 2", [5, 2, 1, 5, 5, 1, 2]);
+    test("Out of bounds", "5 2 1 10", [5, 2, 1, 10]);
+    test("Infinity jump", "5 2 1 1", [5, 2, 1, 1]);
+};
+
 const mixAll = function () {
     test("Addition, subtration and halt", "1 2 3 4 2 3 2 1 2 3 4 1 9 1 2 3 4", [-2, 2, 3, 5, 2, 3, 2, 1, 2, 3, 4, 1, 9, 1, 2, 3, 4]);
     test("Addition, subtration and jump", "2 1 3 4 1 2 3 8 3 11 9", [2, 1, 3, -1, 1, 2, 3, 4, 3, 11, 9]);
@@ -111,6 +122,8 @@ const testAll = function () {
     jump();
     console.log("\n--------Jump If Equal--------\n");
     jumpIfEqual();
+    console.log("\n--------Jump If Less Than--------\n");
+    jumpIfLessThan();
     console.log("\n--------Mixed--------\n");
     mixAll();
 
