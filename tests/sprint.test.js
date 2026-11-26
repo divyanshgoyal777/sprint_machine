@@ -83,7 +83,7 @@ const jump = function () {
 
 const jumpIfEqual = function () {
     test("Incomplete jump instruction", "4", [4]);
-    test("Jump if equal instruction with equal values", "4 5 6 9 1 1 1 1 9", [4, 5, 6, 9, 1, 1, 1, 1, 9]);
+    test("Jump if equal instruction with equal values", "4 5 6 100 1 1 1 1 9", [4, 5, 6, 100, 1, 1, 1, 1, 9]);
     test("Jump if equal instruction without equal values", "4 5 6 9 1 2 1 1 9", [9, 5, 6, 9, 1, 2, 1, 1, 9]);
     test("Jump if equal multiple instructions", "4 1 1 4 2 4 3 9", [4, 1, 1, 4, 2, 4, 3, 9]);
     test("Jump if equal multiple instructions", "4 1 1 4 2 4 3 8 9", [4, 1, 1, 4, 2, 4, 3, 8, 9]);
