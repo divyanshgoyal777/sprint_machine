@@ -1,4 +1,5 @@
-const { interpret } = require('../lib/sprint');
+const { interpret } = require("../lib/program");
+// const { interpret } = require('../lib/sprint');
 
 const isEqual = function (input, expected) {
     if (input.length !== expected.length) {
@@ -19,7 +20,7 @@ const getSymbol = function (isPassed) {
 };
 
 const getMessage = function (desc, isPassed, interpreted, expected) {
-    const failureMsg = `\nActual: [${interpreted}]\nExpected: [${expected}]`;
+    const failureMsg = `\nActual: [${interpreted.memory}]\nExpected: [${expected}]`;
     const message = isPassed ? desc : `${desc}${failureMsg}`;
 
     return `${getSymbol(isPassed)} | ${message}`;
@@ -27,7 +28,7 @@ const getMessage = function (desc, isPassed, interpreted, expected) {
 
 const test = function (desc, input, expected) {
     const interpreted = interpret(input);
-    const isPassed = isEqual(interpreted, expected);
+    const isPassed = isEqual(interpreted.memory, [0, ...expected]);
     const message = getMessage(desc, isPassed, interpreted, expected);
 
     console.log(message);
