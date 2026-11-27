@@ -105,7 +105,7 @@ const jumpIfLessThan = function () {
 };
 
 const labels = function () {
-    test("Label", "1 3 n1:2 6 1 0 n1 1 n2:1 2 n2 9 9", [3, 3, 2, 6, 1, 5, 3, 1, 4, 2, 9, 9, 9]);
+    test("Label", "   1 3   n1:2 6 1   0 n1 1 n2:1 2 n2    9 9   ", [3, 3, 2, 6, 1, 5, 3, 1, 4, 2, 9, 9, 9]);
     test("Label calling before initialization", "1 3 n1 n1:2 9", [1, 6, 4, 2, 9]);
 };
 
